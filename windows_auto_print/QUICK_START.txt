@@ -1,0 +1,100 @@
+╔═══════════════════════════════════════════════════════════════╗
+║        AUTO LABEL PRINTER - QUICK START GUIDE                 ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📋 INSTALLATION (One-time setup)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Open Command Prompt or PowerShell
+
+2. Install required Python packages:
+   pip install watchdog pywin32
+
+3. Edit auto_print_labels.py:
+   - Set your printer name (line 18)
+   - Change settings if needed (lines 16-20)
+
+4. Test by running: run_auto_print.bat
+
+
+🚀 DAILY USE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▶ START:  Double-click "run_auto_print.bat"
+         (Keep window open while working)
+
+▶ START (Background): Double-click "run_auto_print_silent.bat"
+                      (Runs invisibly in background)
+
+▶ STOP:   Double-click "stop_auto_print.bat"
+         (Or press Ctrl+C in the window)
+
+
+⚙️ CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Edit auto_print_labels.py (lines 14-20):
+
+DOWNLOADS_FOLDER     = Downloads folder path
+FILE_PREFIX          = "Product Label" (or your prefix)
+PRINTER_NAME         = Your printer name or None for default
+DELETE_AFTER_PRINT   = True (delete) or False (keep files)
+PRINT_DELAY          = Seconds to wait before printing
+
+
+🔧 FIND YOUR PRINTER NAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Run the script and it will show all available printers.
+Copy the exact name and paste it in the configuration.
+
+
+🏁 AUTO-START ON WINDOWS BOOT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Option 1: Task Scheduler (Recommended)
+  1. Win + R → taskschd.msc
+  2. Create Basic Task
+  3. Name: Auto Print Labels
+  4. Trigger: When I log on
+  5. Action: Start pythonw.exe
+  6. Arguments: Full path to auto_print_labels.py
+
+Option 2: Startup Folder
+  1. Win + R → shell:startup
+  2. Create shortcut to run_auto_print_silent.bat
+  3. Restart to test
+
+
+❓ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Problem: Labels not printing
+  ✓ Check printer name is correct (case-sensitive!)
+  ✓ Set PRINTER_NAME = None to use default printer
+  ✓ Make sure printer is online and has labels loaded
+
+Problem: Files not detected
+  ✓ Increase PRINT_DELAY to 5 seconds
+  ✓ Check FILE_PREFIX matches your PDF names
+  ✓ Verify DOWNLOADS_FOLDER path is correct
+
+Problem: Script won't start
+  ✓ Install packages: pip install watchdog pywin32
+  ✓ Check Python is installed and in PATH
+  ✓ Run as Administrator if needed
+
+
+📁 FILES INCLUDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+auto_print_labels.py         - Main Python script
+run_auto_print.bat          - Start with visible window
+run_auto_print_silent.bat   - Start in background (invisible)
+stop_auto_print.bat         - Stop the script
+SETUP_AUTO_PRINT.md         - Detailed setup guide
+QUICK_START.txt             - This file
+
+
+💡 PRO TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Use run_auto_print_silent.bat for background operation
+• Set DELETE_AFTER_PRINT = False for testing
+• Check the console window for status messages
+• Keep a printed copy of this guide near your workstation
+
+
+For detailed setup instructions, see SETUP_AUTO_PRINT.md

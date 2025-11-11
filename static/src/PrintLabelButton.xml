@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_product_label.PrintLabelButton">
+        <button class="btn btn-print-label" t-on-click="onClick">
+            <i class="fa fa-print"/>
+            <span class="btn-text">طباعة البطاقات</span>
+        </button>
+    </t>
+
+    <t t-name="point_of_sale.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class,'control-buttons')]" position="inside">
+            <t t-if="showPrintLabelButton">
+                <PrintLabelButton/>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

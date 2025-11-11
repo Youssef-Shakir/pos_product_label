@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_product_label.PrintLabelPopup">
+        <div class="popup popup-text popup-med product-label-popup modern-label-popup">
+            <header class="title">
+                <i class="fa fa-print"/>
+                <span>طباعة بطاقات المنتجات</span>
+            </header>
+            <main class="body">
+                <form>
+                    <section class="form-section">
+                        <div class="form-group">
+                            <label for="quantityToPrint">
+                                <i class="fa fa-sort-numeric-asc"/>
+                                الكمية المراد طباعتها
+                            </label>
+                            <select t-model="data.quantityToPrint" id="quantityToPrint" class="form-control">
+                                <option value="order">كمية الطلب</option>
+                                <option value="custom">كمية مخصصة</option>
+                            </select>
+                        </div>
+                        <div class="form-group" t-if="data.quantityToPrint == 'custom'">
+                            <label for="quantity">
+                                <i class="fa fa-hashtag"/>
+                                الكمية
+                            </label>
+                            <input
+                                type="number"
+                                t-model="data.quantity"
+                                id="quantity"
+                                class="form-control"
+                                placeholder="أدخل الكمية"
+                            />
+                        </div>
+                        <div class="form-group format-group">
+                            <label for="format">
+                                <i class="fa fa-th"/>
+                                تنسيق البطاقة
+                            </label>
+                            <fieldset name="format" class="format-options">
+                                <t
+                                    t-foreach="printFormatOptions"
+                                    t-as="format"
+                                    t-key="format"
+                                >
+                                    <div class="radio-option">
+                                        <input
+                                            type="radio"
+                                            t-model="data.format"
+                                            t-att-id="format"
+                                            t-att-value="format"
+                                        />
+                                        <label
+                                            t-att-for="format"
+                                            t-esc="printFormatOptions[format]"
+                                        />
+                                    </div>
+                                </t>
+                            </fieldset>
+                        </div>
+                    </section>
+                    <section class="form-section">
+                        <div class="form-group full-width">
+                            <label for="extraContent">
+                                <i class="fa fa-align-right"/>
+                                محتوى إضافي
+                            </label>
+                            <textarea
+                                rows="4"
+                                t-model="data.extraContent"
+                                id="extraContent"
+                                class="form-control"
+                                placeholder="أدخل أي محتوى إضافي هنا..."
+                            />
+                        </div>
+                    </section>
+                </form>
+            </main>
+            <footer class="footer">
+                <div class="footer-actions">
+                    <button class="button btn-confirm" t-on-click="confirm">
+                        <i class="fa fa-check"/>
+                        طباعة
+                    </button>
+                    <button class="button btn-cancel" t-on-click="cancel">
+                        <i class="fa fa-times"/>
+                        إلغاء
+                    </button>
+                </div>
+                <div class="developer-info">
+                    <i class="fa fa-code"/>
+                    <span>تطوير: يوسف شاكر</span>
+                    <span class="separator">|</span>
+                    <i class="fa fa-phone"/>
+                    <span dir="ltr">+964 770 254 9636</span>
+                </div>
+            </footer>
+        </div>
+    </t>
+
+</templates>
